@@ -1,0 +1,2811 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Чистый SKILL.md · Конструктор скиллов и чек-лист чистки</title>
+    <meta
+      name="description"
+      content="Конструктор чистого SKILL.md с негативным триггером, калькулятор расхода контекста, чек-лист чистки паков и исследования 2026 года (Databricks, Microsoft FreeHand, SkillsBench)."
+    />
+    <style>
+      @font-face {
+        font-family: "Onest";
+        src: url("assets/Onest.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        --bg: #000000;
+        --surface: #0b0e13;
+        --surface-2: #12161e;
+        --border: #1e242e;
+        --border-strong: #2f3847;
+        --hairline: #1b212b;
+        --accent: #fad54b;
+        --accent-soft: #fde68a;
+        --accent-ink: #0a0a0a;
+        --accent-surface: #151208;
+        --text: #f8fafc;
+        --text-2: #cbd5e1;
+        --text-muted: #8b98ab;
+        --danger: #dc2626;
+        --danger-stroke: #ef4444;
+        --danger-soft: #fca5a5;
+        --danger-bg: #1e0e12;
+        --font-sans: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        color: var(--accent-soft);
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Sticky Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 58px;
+        padding-block: 8px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .brand-short {
+        display: none;
+      }
+
+      .brand-handle {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .mode-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 7px;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .mode-btn.is-active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .header-progress {
+        height: 2px;
+        width: 100%;
+        background: var(--border);
+      }
+
+      .header-progress-fill {
+        height: 100%;
+        width: 25%;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      /* Intro */
+      main.page-main {
+        padding-block: 36px 56px;
+      }
+
+      .intro {
+        margin-bottom: 24px;
+      }
+
+      .intro h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.12;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+
+      .intro-sub {
+        margin: 0 0 16px;
+        font-size: 15.5px;
+        color: var(--text-2);
+      }
+
+      .template-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        font-size: 13px;
+      }
+
+      .template-label {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .tpl-link {
+        border: 0;
+        background: transparent;
+        padding: 4px 8px;
+        border-radius: 6px;
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .tpl-link:hover {
+        color: var(--text);
+        background: var(--surface);
+      }
+
+      .tpl-link.is-active {
+        color: var(--accent);
+        background: var(--accent-surface);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .tpl-link.reset-link {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      /* 4-Step Progress Strip */
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .stepper::-webkit-scrollbar {
+        display: none;
+      }
+
+      .step-tab {
+        position: relative;
+        border: 0;
+        background: transparent;
+        padding: 12px 12px 13px;
+        color: var(--text-muted);
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 2px solid transparent;
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .step-tab:hover {
+        color: var(--text-2);
+      }
+
+      .step-tab.is-active {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+      .step-tab .tab-num {
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step-tab.is-active .tab-num {
+        color: var(--accent);
+      }
+
+      .step-tab .tab-check {
+        display: none;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .step-tab.is-done .tab-check {
+        display: inline;
+      }
+
+      /* Single Stage Surface */
+      .stage-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        min-width: 0;
+      }
+
+      .step-panel {
+        display: none;
+      }
+
+      .step-panel.is-active {
+        display: block;
+      }
+
+      .step-head {
+        margin-bottom: 22px;
+      }
+
+      .step-kicker {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .step-title {
+        margin: 0 0 6px;
+        font-size: clamp(20px, 2.8vw, 25px);
+        line-height: 1.22;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--text);
+      }
+
+      .step-lead {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--text-muted);
+      }
+
+      .divider-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .section-label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .section-label h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+
+      .section-meta {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      /* Contrast chips */
+      .contrast-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin-bottom: 18px;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+
+      .chip-bad {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: var(--danger-bg);
+        color: var(--danger-soft);
+      }
+
+      .chip-bad .strike {
+        text-decoration: line-through;
+        text-decoration-color: var(--danger-stroke);
+      }
+
+      .chip-good {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: var(--accent-surface);
+        color: var(--accent);
+      }
+
+      /* Size Meter */
+      .size-meter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 12px 14px;
+        border-radius: 11px;
+        margin-bottom: 20px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.35);
+      }
+
+      .size-meter.is-warn {
+        background: var(--surface-2);
+        border-color: var(--border-strong);
+      }
+
+      .size-meter.is-over {
+        background: var(--danger-bg);
+        border-color: var(--danger-stroke);
+      }
+
+      .size-meter-main {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .size-meter-badge {
+        font-size: 12.5px;
+        font-weight: 900;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .size-meter.is-warn .size-meter-badge {
+        color: var(--accent-soft);
+      }
+
+      .size-meter.is-over .size-meter-badge {
+        color: var(--danger-soft);
+      }
+
+      /* Form fields */
+      .stack-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .field-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-2);
+      }
+
+      .field-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        background: #040608;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        color: var(--text);
+        padding: 10px 13px;
+        font-size: 15px;
+        line-height: 1.45;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .input.is-mono {
+        font-family: var(--font-mono);
+        font-size: 14px;
+      }
+
+      .textarea {
+        min-height: 62px;
+        overflow-y: hidden;
+        resize: none;
+      }
+
+      .input:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(250, 213, 75, 0.15);
+      }
+
+      .input::placeholder,
+      .textarea::placeholder {
+        color: #5b6778;
+      }
+
+      /* Editable item cards */
+      .item-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: #05070a;
+        border: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .item-row.is-off {
+        opacity: 0.44;
+      }
+
+      .item-row-main {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        cursor: pointer;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .item-mark {
+        color: var(--accent);
+        font-weight: 900;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .item-mark.is-danger {
+        color: var(--danger-stroke);
+      }
+
+      .item-del {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 16px;
+        line-height: 1;
+        padding: 2px 5px;
+        flex-shrink: 0;
+      }
+
+      .item-del:hover {
+        color: var(--danger-soft);
+      }
+
+      .inline-add {
+        display: flex;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .inline-add .input {
+        flex: 1 1 0%;
+        min-width: 0;
+        padding: 8px 11px;
+        font-size: 14px;
+      }
+
+      .btn-ghost {
+        padding: 8px 13px;
+        border-radius: 9px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      /* Calculator */
+      .calc-box {
+        background: #05070a;
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .slider-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .slider-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13.5px;
+      }
+
+      .slider-val {
+        font-weight: 900;
+        color: var(--accent);
+        font-size: 15px;
+      }
+
+      input[type="range"].range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        outline: none;
+      }
+
+      input[type="range"].range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid #000000;
+        cursor: pointer;
+      }
+
+      input[type="range"].range::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid #000000;
+        cursor: pointer;
+      }
+
+      .calc-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metric-tile {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+
+      .metric-tile.is-good {
+        border-color: rgba(250, 213, 75, 0.45);
+        background: var(--accent-surface);
+      }
+
+      .metric-tile.is-bad {
+        border-color: var(--danger-stroke);
+        background: var(--danger-bg);
+      }
+
+      .metric-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .metric-num {
+        font-size: 18px;
+        font-weight: 900;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .metric-tile.is-good .metric-num {
+        color: var(--accent);
+      }
+
+      .metric-tile.is-bad .metric-num {
+        color: var(--danger-soft);
+      }
+
+      .calc-note {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+
+      /* Checklist */
+      .check-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 11px 4px;
+        border-bottom: 1px solid var(--hairline);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .check-row:last-child {
+        border-bottom: 0;
+      }
+
+      .check-row input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        border-radius: 6px;
+        border: 1.5px solid var(--border-strong);
+        background: #000000;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .check-row input[type="checkbox"]:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .check-row input[type="checkbox"]:checked::after {
+        content: "✓";
+        color: var(--accent-ink);
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .check-label {
+        font-size: 15px;
+        color: var(--text-2);
+      }
+
+      .check-row.is-checked .check-label {
+        color: var(--text);
+      }
+
+      /* Prompt Preview Box */
+      .prompt-box {
+        background: #05070a;
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .prompt-pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.52;
+        color: var(--text-2);
+      }
+
+      .prompt-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .inline-toast {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .inline-toast.is-visible {
+        opacity: 1;
+      }
+
+      /* Where to paste tabs */
+      .place-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .place-tab {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: #040608;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .place-tab.is-active {
+        background: var(--accent-surface);
+        border-color: rgba(250, 213, 75, 0.55);
+        color: var(--accent);
+      }
+
+      .place-card {
+        background: #05070a;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 14px 16px;
+      }
+
+      .place-card ol {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--text-2);
+      }
+
+      .place-card li + li {
+        margin-top: 6px;
+      }
+
+      /* Step 4: Rules + Proof Cards */
+      .formula-banner {
+        padding: 13px 15px;
+        border-radius: 11px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.4);
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+
+      .formula-banner strong {
+        color: var(--accent);
+      }
+
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .pillar-card {
+        background: #05070a;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 13px 14px;
+      }
+
+      .pillar-idx {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        margin-bottom: 3px;
+      }
+
+      .pillar-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+
+      .pillar-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.42;
+      }
+
+      .proof-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .proof-card {
+        background: #05070a;
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .proof-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .proof-title {
+        font-size: 15px;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .proof-stat {
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: var(--accent-surface);
+        border: 1px solid rgba(250, 213, 75, 0.38);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .proof-stat.is-danger {
+        background: var(--danger-bg);
+        border-color: rgba(239, 68, 68, 0.45);
+        color: var(--danger-soft);
+      }
+
+      .proof-body {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-2);
+      }
+
+      .proof-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .proof-links a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(250, 213, 75, 0.38);
+        padding-bottom: 1px;
+      }
+
+      .proof-links a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .dm-box {
+        background: var(--surface-2);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--accent);
+        border-radius: 11px;
+        padding: 15px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dm-box p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-2);
+        max-width: 480px;
+      }
+
+      .dm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* Step Footer */
+      .step-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .step-counter {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .btn-primary {
+        padding: 11px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-secondary {
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+
+      /* Mode 2: Output Sheet */
+      .output-view {
+        display: none;
+      }
+
+      .output-view.is-active {
+        display: block;
+      }
+
+      .constructor-view.is-hidden {
+        display: none;
+      }
+
+      .doc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        margin-bottom: 18px;
+      }
+
+      .doc-btns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .doc-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+
+      .doc-btns .btn-primary,
+      .doc-btns .btn-secondary {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .copy-toast {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .copy-toast.is-visible {
+        opacity: 1;
+      }
+
+      .doc-sheet {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-top: 4px solid var(--accent);
+        border-radius: 14px;
+        padding: 32px;
+      }
+
+      .doc-header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+        margin-bottom: 20px;
+      }
+
+      .doc-eyebrow {
+        font-size: 11.5px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .doc-title {
+        margin: 0 0 8px;
+        font-size: clamp(21px, 3vw, 27px);
+        line-height: 1.18;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .doc-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 13.5px;
+        color: var(--text-2);
+      }
+
+      .doc-section {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .doc-section:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .doc-section h3 {
+        margin: 0 0 10px;
+        font-size: 12.5px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .doc-code {
+        margin: 0;
+        background: #040608;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 15px 16px;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .doc-section p,
+      .doc-section ul {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.52;
+        color: var(--text-2);
+      }
+
+      .doc-section ul {
+        padding-left: 18px;
+      }
+
+      .doc-section li + li {
+        margin-top: 5px;
+      }
+
+      .site-footer {
+        padding-block: 24px 40px;
+        border-top: 1px solid var(--hairline);
+        color: var(--text-muted);
+        font-size: 12.5px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Responsive (Instagram DM mobile 390px) */
+      @media (max-width: 720px) {
+        .container {
+          padding: 0 14px;
+        }
+        .brand-handle {
+          display: none;
+        }
+        .brand-name {
+          font-size: 13px;
+        }
+        .mode-btn {
+          font-size: 12px;
+          padding: 5px 9px;
+        }
+        main.page-main {
+          padding-block: 24px 44px;
+        }
+        .stage-card,
+        .doc-sheet {
+          padding: 20px 16px;
+        }
+        .pillars-grid,
+        .calc-metrics {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .input,
+        .textarea,
+        select {
+          font-size: 16px;
+        }
+        .step-footer {
+          flex-wrap: wrap;
+          gap: 10px 12px;
+        }
+        .step-footer .btn-primary,
+        .step-footer .btn-secondary {
+          min-height: 44px;
+        }
+        .step-counter {
+          order: 3;
+          width: 100%;
+          text-align: center;
+          padding-top: 2px;
+        }
+        .doc-right {
+          margin-left: 0;
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .brand-full {
+          display: none;
+        }
+        .brand-short {
+          display: inline;
+        }
+      }
+
+      /* Print / Save PDF */
+      @media print {
+        @page {
+          size: A4;
+          margin: 11mm;
+        }
+        html,
+        body {
+          background: #ffffff !important;
+          color: #0a0a0a !important;
+          font-size: 11px !important;
+        }
+        .site-header,
+        .intro,
+        .constructor-view,
+        .doc-actions,
+        .site-footer,
+        .no-print {
+          display: none !important;
+        }
+        .output-view {
+          display: block !important;
+        }
+        main.page-main {
+          padding-block: 0 !important;
+        }
+        .container {
+          max-width: 100% !important;
+          padding: 0 !important;
+        }
+        .doc-sheet {
+          background: #ffffff !important;
+          border: 1.5px solid #0a0a0a !important;
+          border-top: 6px solid #fad54b !important;
+          padding: 16px !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .doc-eyebrow {
+          color: #0a0a0a !important;
+          background: #fad54b !important;
+          display: inline-block;
+          padding: 2px 7px;
+          border-radius: 4px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .doc-title {
+          color: #0a0a0a !important;
+          font-size: 18px !important;
+        }
+        .doc-meta,
+        .doc-section p,
+        .doc-section ul {
+          color: #1e293b !important;
+          font-size: 10.5px !important;
+          line-height: 1.38 !important;
+        }
+        .doc-code {
+          background: #f8fafc !important;
+          border-color: #cbd5e1 !important;
+          color: #0a0a0a !important;
+          font-size: 10px !important;
+          line-height: 1.35 !important;
+          padding: 10px !important;
+        }
+        .doc-section {
+          padding: 10px 0 !important;
+          border-bottom-color: #cbd5e1 !important;
+          break-inside: avoid;
+        }
+        .doc-section h3 {
+          color: #0a0a0a !important;
+          margin-bottom: 5px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name brand-full">Чистый SKILL.md</span>
+          <span class="brand-name brand-short">SKILL.md</span>
+          <span class="brand-handle">@artemh_ai</span>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Режим просмотра">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            id="mode-constructor"
+            role="tab"
+            aria-selected="true"
+          >
+            Собрать скилл
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            id="mode-output"
+            role="tab"
+            aria-selected="false"
+          >
+            Готовый файл
+          </button>
+        </div>
+      </div>
+      <div class="header-progress">
+        <div class="header-progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="intro">
+        <h1>Чистый SKILL.md без паков</h1>
+        <p class="intro-sub">
+          Конструктор узкого скилла с негативным триггером, калькулятор потерь
+          контекста, чек-лист чистки и исследования 2026 года.
+        </p>
+        <div class="template-row">
+          <span class="template-label">Шаблон:</span>
+          <button
+            type="button"
+            class="tpl-link is-active"
+            data-preset="landing"
+          >
+            Аудит лендинга
+          </button>
+          <button type="button" class="tpl-link" data-preset="reels">
+            Сценарий Reels
+          </button>
+          <button type="button" class="tpl-link" data-preset="code">
+            Ревью багов
+          </button>
+          <button type="button" class="tpl-link reset-link" data-preset="empty">
+            С нуля
+          </button>
+        </div>
+      </section>
+
+      <!-- MODE 1: CONSTRUCTOR -->
+      <section class="constructor-view" id="constructor-view">
+        <nav class="stepper" aria-label="Шаги настройки">
+          <button type="button" class="step-tab is-active" data-step="1">
+            <span class="tab-num">01</span> Границы
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="2">
+            <span class="tab-num">02</span> Шаги
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="3">
+            <span class="tab-num">03</span> Чистка
+            <span class="tab-check">✓</span>
+          </button>
+          <button type="button" class="step-tab" data-step="4">
+            <span class="tab-num">04</span> Исследования
+            <span class="tab-check">✓</span>
+          </button>
+        </nav>
+
+        <div class="stage-card">
+          <!-- STEP 01 -->
+          <div class="step-panel is-active" data-panel="1">
+            <div class="step-head">
+              <div class="step-kicker">
+                Правило 02 · Позитивный и негативный триггер
+              </div>
+              <h2 class="step-title">
+                Задай жёсткие границы — когда включать и когда НЕ включать
+              </h2>
+              <p class="step-lead">
+                Описания всех подключённых скиллов летят в контекст с первого
+                сообщения. Строка «НЕ используй для...» убирает ложные
+                срабатывания и путаницу между похожими файлами.
+              </p>
+            </div>
+
+            <div class="contrast-line">
+              <span class="chip-bad"
+                ><span class="strike">«Помогай с маркетингом и кодом»</span>
+                ✕</span
+              >
+              <span style="color: var(--accent)">→</span>
+              <span class="chip-good"
+                >«ТОЛЬКО для X · НЕ используй для Y» ✓</span
+              >
+            </div>
+
+            <div class="size-meter" id="size-meter">
+              <div class="size-meter-main tabular">
+                <span id="size-words">Слов: 0</span>
+                <span id="size-lines">~0 строк</span>
+                <span id="size-tokens">~0 токенов</span>
+              </div>
+              <span class="size-meter-badge" id="size-badge"
+                >Компактно · ≤ 1 экрана ✓</span
+              >
+            </div>
+
+            <div class="stack-fields">
+              <label class="field">
+                <span class="field-title"
+                  >Имя скилла (папка и <code>name</code> в шапке)</span
+                >
+                <input
+                  type="text"
+                  class="input is-mono"
+                  id="skill-name"
+                  placeholder="action-object, например: audit-landing"
+                />
+                <span class="field-hint"
+                  >Формат: латиница и дефисы (действие-объект), без пробелов.</span
+                >
+              </label>
+
+              <label class="field">
+                <span class="field-title"
+                  >Когда включать (<code>Используй ТОЛЬКО когда...</code>)</span
+                >
+                <textarea
+                  class="textarea"
+                  id="use-when"
+                  placeholder="Точный запрос, тип файла или задача, на которую должен сработать скилл"
+                ></textarea>
+              </label>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Негативный триггер (<code>НЕ используй для</code>)</h3>
+                <span class="section-meta tabular" id="dont-use-count"
+                  >0 активных</span
+                >
+              </div>
+              <div class="item-list" id="dont-use-list"></div>
+              <div class="inline-add">
+                <input
+                  type="text"
+                  class="input"
+                  id="dont-use-input"
+                  placeholder="+ добавить задачу, для которой скилл НЕ включать"
+                />
+                <button type="button" class="btn-ghost" id="dont-use-add">
+                  Добавить
+                </button>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Как агент увидит шапку с 0-й секунды</h3>
+                <span class="section-meta">YAML frontmatter</span>
+              </div>
+              <div class="prompt-box">
+                <pre class="prompt-pre" id="frontmatter-preview"></pre>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <span></span>
+              <span class="step-counter tabular">Шаг 1 из 4</span>
+              <button type="button" class="btn-primary" data-goto="2">
+                Дальше: Шаг 02 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 02 -->
+          <div class="step-panel" data-panel="2">
+            <div class="step-head">
+              <div class="step-kicker">
+                Правило 03 · Короткий файл руками (без автогенерации)
+              </div>
+              <h2 class="step-title">
+                Оставь 3–5 шагов, запреты и 1 критерий проверки
+              </h2>
+              <p class="step-lead">
+                По тестам SkillsBench автосгенерированные скиллы («напиши сам
+                себе») уходят в минус (−1,3 п.п.). Пиши короткую механику
+                руками — без воды и теории.
+              </p>
+            </div>
+
+            <div class="contrast-line">
+              <span class="chip-bad"
+                ><span class="strike">Автоскилл на 600 строк теории</span>
+                ✕</span
+              >
+              <span style="color: var(--accent)">→</span>
+              <span class="chip-good"
+                >3–5 шагов руками + 1 критерий готовности ✓</span
+              >
+            </div>
+
+            <div class="section-label">
+              <h3>Шаги выполнения (3–5 пунктов)</h3>
+              <span class="section-meta tabular" id="steps-count"
+                >0 активных</span
+              >
+            </div>
+            <div class="item-list" id="steps-list"></div>
+            <div class="inline-add">
+              <input
+                type="text"
+                class="input"
+                id="step-input"
+                placeholder="+ добавить конкретный шаг алгоритма"
+              />
+              <button type="button" class="btn-ghost" id="step-add">
+                Добавить
+              </button>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Ограничения внутри скилла</h3>
+                <span class="section-meta tabular" id="limits-count"
+                  >0 активных</span
+                >
+              </div>
+              <div class="item-list" id="limits-list"></div>
+              <div class="inline-add">
+                <input
+                  type="text"
+                  class="input"
+                  id="limit-input"
+                  placeholder="+ добавить запрет (например: не выдумывай цифры)"
+                />
+                <button type="button" class="btn-ghost" id="limit-add">
+                  Добавить
+                </button>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <label class="field">
+                <span class="field-title"
+                  >Проверка перед ответом (1 конкретный критерий готовности)</span
+                >
+                <textarea
+                  class="textarea"
+                  id="check-rule"
+                  placeholder="Например: каждый пункт привязан к реальному блоку/файлу; нет общих советов без примера."
+                ></textarea>
+              </label>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Куда положить готовый <code>SKILL.md</code> за 1 минуту</h3>
+              </div>
+              <div class="place-tabs" role="tablist" aria-label="Среда установки">
+                <button
+                  type="button"
+                  class="place-tab is-active"
+                  data-place="claude"
+                >
+                  Claude Code
+                </button>
+                <button type="button" class="place-tab" data-place="cursor">
+                  Cursor
+                </button>
+                <button type="button" class="place-tab" data-place="codex">
+                  Codex
+                </button>
+                <button
+                  type="button"
+                  class="place-tab"
+                  data-place="antigravity"
+                >
+                  Antigravity
+                </button>
+              </div>
+              <div class="place-card" id="place-card"></div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="1">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 2 из 4</span>
+              <button type="button" class="btn-primary" data-goto="3">
+                Дальше: Шаг 03 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 03 -->
+          <div class="step-panel" data-panel="3">
+            <div class="step-head">
+              <div class="step-kicker">
+                Правило 01 · Максимум 2–3 узких скилла под задачу
+              </div>
+              <h2 class="step-title">
+                Посчитай, сколько контекста жрут паки, и почисти проект за 5
+                минут
+              </h2>
+              <p class="step-lead">
+                Каждый подключённый скилл гоняет своё описание в контексте на
+                каждом шаге диалога. А при путанице описаний агент подгружает
+                тела лишних файлов целиком.
+              </p>
+            </div>
+
+            <div class="calc-box">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span>Подключённых скиллов в проекте</span>
+                  <span class="slider-val tabular" id="calc-skills-val"
+                    >50 шт.</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  class="range"
+                  id="calc-skills"
+                  min="1"
+                  max="150"
+                  value="50"
+                />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span>Шагов в одном рабочем диалоге</span>
+                  <span class="slider-val tabular" id="calc-turns-val"
+                    >20 шагов</span
+                  >
+                </div>
+                <input
+                  type="range"
+                  class="range"
+                  id="calc-turns"
+                  min="5"
+                  max="50"
+                  value="20"
+                />
+              </div>
+
+              <div class="calc-metrics">
+                <div class="metric-tile" id="tile-per-turn">
+                  <div class="metric-label">Описания на 1 шаге</div>
+                  <div class="metric-num tabular" id="metric-per-turn">
+                    ~2 250 ток.
+                  </div>
+                </div>
+                <div class="metric-tile" id="tile-per-dialog">
+                  <div class="metric-label">За диалог впустую</div>
+                  <div class="metric-num tabular" id="metric-per-dialog">
+                    ~45 000 ток.
+                  </div>
+                </div>
+                <div class="metric-tile" id="tile-risk">
+                  <div class="metric-label">Риск путаницы</div>
+                  <div class="metric-num" id="metric-risk">Высокий</div>
+                </div>
+              </div>
+
+              <p class="calc-note" id="calc-note"></p>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Чек-лист быстрой чистки за 5 минут</h3>
+                <span class="section-meta tabular" id="cleanup-counter"
+                  >0 из 5</span
+                >
+              </div>
+              <div class="check-list" id="cleanup-list"></div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Промпт-аудитор для твоего агента</h3>
+                <span class="section-meta">находит дубли и раздутые скиллы</span>
+              </div>
+              <div class="prompt-box">
+                <pre class="prompt-pre" id="audit-prompt"></pre>
+                <div class="prompt-actions">
+                  <button type="button" class="btn-ghost" id="copy-audit-btn">
+                    Скопировать промпт чистки
+                  </button>
+                  <span class="inline-toast" id="audit-toast"
+                    >Скопировано ✓</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="2">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 3 из 4</span>
+              <button type="button" class="btn-primary" data-goto="4">
+                Дальше: Шаг 04 →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 04 -->
+          <div class="step-panel" data-panel="4">
+            <div class="step-head">
+              <div class="step-kicker">База и пруфы · Исследования 2026</div>
+              <h2 class="step-title">
+                3 правила вместо паков и первоисточники из ролика
+              </h2>
+              <p class="step-lead">
+                Никаких выдуманных кейсов — все цифры из видео опираются на три
+                открытых исследования 2026 года.
+              </p>
+            </div>
+
+            <div class="formula-banner">
+              Чистый агент = <strong>2–3 узких скилла</strong> +
+              <strong>«когда НЕ включать»</strong> +
+              <strong>короткий файл руками</strong>
+            </div>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-idx">ПРАВИЛО 01</div>
+                <div class="pillar-title">Максимум 2–3 скилла</div>
+                <div class="pillar-desc">
+                  Держи активными только узкие скиллы под текущую задачу. На 4+
+                  эффект падает, а паки по 50–100 бьют по точности.
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-idx">ПРАВИЛО 02</div>
+                <div class="pillar-title">Негативный триггер</div>
+                <div class="pillar-desc">
+                  Пиши в <code>description</code> не только когда включать, но и
+                  <code>НЕ используй для...</code> — это снимает путаницу.
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-idx">ПРАВИЛО 03</div>
+                <div class="pillar-title">Коротко и руками</div>
+                <div class="pillar-desc">
+                  До 1 экрана (~150–250 слов), без автогенерации и «википедии» —
+                  только шаги и критерий проверки.
+                </div>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="section-label">
+                <h3>Подтверждённые исследования (2026)</h3>
+              </div>
+
+              <div class="proof-list">
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >Databricks Research · Skill Shadowing (май 2026)</span
+                    >
+                    <span class="proof-stat is-danger">−21% точности</span>
+                  </div>
+                  <p class="proof-body">
+                    <em>«More Skills, Worse Agents? Skill Shadowing...»</em> —
+                    при росте библиотеки скиллов до 202 штук точность агента
+                    падает на 21%: похожие описания перебивают друг друга, и
+                    модель выбирает не тот скилл.
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://arxiv.org/abs/2605.24050"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >arXiv:2605.24050 ↗</a
+                    >
+                  </div>
+                </article>
+
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >Microsoft Research · FreeHand (декабрь 2026)</span
+                    >
+                    <span class="proof-stat"
+                      >−45–49% цены · +17–62% быстрее</span
+                    >
+                  </div>
+                  <p class="proof-body">
+                    Убрали длинные пошаговые инструкции и десятки зашитых
+                    команд, оставили ~200 слов описания среды и один инструмент
+                    <code>bash</code>. Точность выросла (+5,1), работа стала
+                    быстрее на 17–62% и почти вдвое дешевле (−45–49%).
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://arxiv.org/abs/2612.02442"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >arXiv:2612.02442 ↗</a
+                    >
+                    <a
+                      href="https://microsoft.github.io/FreeHand/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Страница проекта ↗</a
+                    >
+                    <a
+                      href="https://github.com/microsoft/FreeHand"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub FreeHand ↗</a
+                    >
+                  </div>
+                </article>
+
+                <article class="proof-card">
+                  <div class="proof-head">
+                    <span class="proof-title"
+                      >SkillsBench (февраль 2026)</span
+                    >
+                    <span class="proof-stat"
+                      >+16,6 п.п. (2–3 скилла) · −1,3 п.п. авто</span
+                    >
+                  </div>
+                  <p class="proof-body">
+                    Пик пользы достигается на 2–3 узких ручных скиллах (+16,6
+                    п.п. в среднем). При 4+ скиллах эффект снижается, а
+                    автосгенерированные скиллы («напиши скилл сам себе»)
+                    уводят результат в минус (−1,3 п.п.).
+                  </p>
+                  <div class="proof-links">
+                    <a
+                      href="https://arxiv.org/abs/2602.12670"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >arXiv:2602.12670 ↗</a
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="divider-section">
+              <div class="dm-box">
+                <p>
+                  Напиши в директ <strong>@artemh_ai</strong>, в чём работаешь
+                  (Claude Code / Cursor / Codex) и сколько скиллов сейчас стоит
+                  — подскажу, что выкинуть в первую очередь.
+                </p>
+                <div class="dm-actions">
+                  <a
+                    href="https://www.instagram.com/artemh_ai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary"
+                    >Написать в Директ ↗</a
+                  >
+                  <a
+                    href="https://t.me/artemh_ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary"
+                    >Telegram ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button type="button" class="btn-secondary" data-goto="3">
+                ← Назад
+              </button>
+              <span class="step-counter tabular">Шаг 4 из 4</span>
+              <button type="button" class="btn-primary" id="open-output-btn">
+                Открыть готовый SKILL.md →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: READY FILE & PRINTABLE CHEAT SHEET -->
+      <section class="output-view" id="output-view">
+        <div class="doc-actions no-print">
+          <div class="doc-btns">
+            <button type="button" class="btn-primary" id="btn-copy-file">
+              Скопировать SKILL.md
+            </button>
+            <button type="button" class="btn-secondary" id="btn-download-md">
+              Скачать SKILL.md
+            </button>
+            <button type="button" class="btn-secondary" id="btn-print">
+              Сохранить PDF
+            </button>
+            <button type="button" class="btn-secondary" id="btn-back-edit">
+              ← Изменить
+            </button>
+          </div>
+          <div class="doc-right">
+            <span class="copy-toast" id="copy-toast">Скопировано ✓</span>
+            <button type="button" class="tpl-link reset-link" id="btn-reset">
+              Сбросить
+            </button>
+          </div>
+        </div>
+
+        <article class="doc-sheet" id="doc-sheet"></article>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <span>@artemh_ai · Чистый SKILL.md без паков</span>
+      <span>Всё сохраняется локально в браузере</span>
+    </footer>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "artemh_skills_guide_v1";
+
+        const CLEANUP_ITEMS = [
+          "Оставить 2–3 узких активных скилла под текущую задачу, остальные паки на 50–100 штук — вынести в архив или удалить.",
+          "Проверить оставшиеся скиллы на пересечения и прописать каждому строку «НЕ используй для...».",
+          "Ужать тело каждого SKILL.md до 1 экрана (~150–250 слов): вырезать теорию и «википедию», оставить шаги и критерий проверки.",
+          "Удалить автосгенерированные скиллы («напиши сам себе»), которые ты не вычитывал и не правил руками.",
+          "Сделать контрольный запрос и убедиться, что агент подхватил именно нужный скилл, а не соседний."
+        ];
+
+        const AUDIT_PROMPT_TEXT = `Проведи аудит всех установленных SKILL.md в этом проекте и в глобальной папке скиллов.
+
+1. Выведи таблицу: имя скилла | размер в словах | есть ли негативный триггер («НЕ используй для...»).
+2. Найди пары или группы скиллов с пересекающимися description, где агент может перепутать выбор.
+3. Отметь раздутые файлы (> 250 слов) и общие скиллы «про всё сразу», которые лучше удалить.
+4. Предложи список: какие 2–3 скилла оставить активными под текущую задачу, какие убрать, и перепиши description оставшихся с чётким негативным триггером.
+
+Ничего не удаляй и не меняй сам — сначала покажи план чистки и дождись подтверждения.`;
+
+        const PRESETS = {
+          landing: {
+            preset: "landing",
+            skillName: "audit-landing",
+            useWhen:
+              "пользователь присылает URL, скриншот, HTML или текст первого экрана/лендинга и просит разобрать слабые места и повысить конверсию.",
+            dontUse: [
+              { text: "верстки нового сайта или дизайна с нуля", on: true },
+              { text: "написания SEO-статей и постов для соцсетей", on: true },
+              {
+                text: "правки багов в коде, не связанных с оффером и структурой экрана",
+                on: true
+              }
+            ],
+            steps: [
+              {
+                text: "Оцени первый экран за 5 секунд: понятно ли, что продаётся, для кого и какой следующий шаг.",
+                on: true
+              },
+              {
+                text: "Найди 3–5 конкретных утечек конверсии (размытый оффер, слабый CTA, нет пруфов, лишний шум).",
+                on: true
+              },
+              {
+                text: "Для каждой утечки предложи короткую замену «было → стало» в живом языке клиента.",
+                on: true
+              },
+              {
+                text: "Отсортируй правки по эффекту: что даст рост быстрее всего без переделки всего сайта.",
+                on: true
+              }
+            ],
+            limits: [
+              {
+                text: "Не выдумывай несуществующие кейсы, цифры и отзывы — ставь плейсхолдер [...].",
+                on: true
+              },
+              {
+                text: "Не пиши общие советы в духе «сделай заголовок сильнее» — давай конкретный вариант текста.",
+                on: true
+              }
+            ],
+            checkRule:
+              "Каждый пункт привязан к конкретному блоку страницы и содержит готовую правку «было → стало»; в ответе нет воды и общих лекций по маркетингу."
+          },
+          reels: {
+            preset: "reels",
+            skillName: "reels-script-45s",
+            useWhen:
+              "нужно собрать короткий экспертный сценарий Reels на 45–55 секунд с 3 хуками, раскадровкой и CTA под кодовое слово.",
+            dontUse: [
+              { text: "длинных YouTube-выпусков и вебинаров", on: true },
+              { text: "текстовых постов для Telegram или каруселей", on: true },
+              {
+                text: "простой вычитки уже готового текста без смены структуры",
+                on: true
+              }
+            ],
+            steps: [
+              {
+                text: "Собери 3 варианта хука на 3–4 секунды: боль, контраст или анти-хайп без вступительной воды.",
+                on: true
+              },
+              {
+                text: "Напиши плотную озвучку на 140–160 слов с короткими фразами (3–5 с.) и отметками склеек.",
+                on: true
+              },
+              {
+                text: "Вынеси главный прикладной артефакт (3 правила / чек-лист) не позже 25–30 секунды.",
+                on: true
+              },
+              {
+                text: "Добавь короткий CTA в финале и черновик сообщения для выдачи в Директ.",
+                on: true
+              }
+            ],
+            limits: [
+              {
+                text: "Не начинай с «Привет, сегодня расскажу...» и не выдумывай исследования или статистику.",
+                on: true
+              },
+              {
+                text: "Не раздувай текст длиннее 165 слов — иначе ролик уйдёт за минуту и потеряет досмотр.",
+                on: true
+              }
+            ],
+            checkRule:
+              "Вся озвучка читается вслух за 45–50 секунд, каждая цифра имеет источник, а главный артефакт стоит до 30-й секунды."
+          },
+          code: {
+            preset: "code",
+            skillName: "pr-bug-check",
+            useWhen:
+              "пользователь просит проверить git diff, pull request или конкретный файл на баги, регрессии и краевые случаи перед коммитом или релизом.",
+            dontUse: [
+              { text: "написания новых фич и рефакторинга стиля кода", on: true },
+              {
+                text: "объяснения, как устроен фреймворк или язык программирования",
+                on: true
+              },
+              {
+                text: "автоматического форматирования и переименования переменных",
+                on: true
+              }
+            ],
+            steps: [
+              {
+                text: "Прочитай diff целиком и выдели изменённые точки входа, контракты API и работу с данными.",
+                on: true
+              },
+              {
+                text: "Проверь только реальные риски: поломки логики, гонки, null/empty случаи, утечки секретов и доступов.",
+                on: true
+              },
+              {
+                text: "По каждой находке укажи файл, строку, сценарий поломки и минимальный фикс.",
+                on: true
+              }
+            ],
+            limits: [
+              {
+                text: "Не предлагай переписать архитектуру и не придирайся к вкусовщине форматирования.",
+                on: true
+              },
+              {
+                text: "Если багов нет — так и напиши в 2 строки, не выдумывай замечания ради объёма.",
+                on: true
+              }
+            ],
+            checkRule:
+              "Каждая находка ссылается на конкретную строку diff и воспроизводимый сценарий ошибки; ноль косметических замечаний."
+          },
+          empty: {
+            preset: "empty",
+            skillName: "",
+            useWhen: "",
+            dontUse: [],
+            steps: [],
+            limits: [],
+            checkRule: ""
+          }
+        };
+
+        function clone(obj) {
+          return JSON.parse(JSON.stringify(obj));
+        }
+
+        function defaultState() {
+          const base = clone(PRESETS.landing);
+          return {
+            ...base,
+            step: 1,
+            mode: "constructor",
+            place: "claude",
+            calcSkills: 50,
+            calcTurns: 20,
+            cleanup: [false, false, false, false, false]
+          };
+        }
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return defaultState();
+            const parsed = JSON.parse(raw);
+            return { ...defaultState(), ...parsed };
+          } catch (_) {
+            return defaultState();
+          }
+        }
+
+        let state = loadState();
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (_) {}
+        }
+
+        function escHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function cleanSlug(raw) {
+          const s = String(raw || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, "-")
+            .replace(/-+/g, "-")
+            .replace(/^-|-$/g, "");
+          return s || "my-clean-skill";
+        }
+
+        function buildFrontmatter() {
+          const slug = cleanSlug(state.skillName);
+          const useWhen =
+            (state.useWhen || "").trim() ||
+            "[точный запрос или тип файла, на который срабатывает скилл].";
+          const negs = (state.dontUse || [])
+            .filter((x) => x.on && x.text.trim())
+            .map((x) => x.text.trim());
+          const negLine = negs.length
+            ? `НЕ используй для: ${negs.join("; ")}.`
+            : "НЕ используй для: [2–3 похожие задачи, которые часто путаются].";
+          return [
+            "---",
+            `name: ${slug}`,
+            "description: >",
+            `  Используй ТОЛЬКО когда ${useWhen}`,
+            `  ${negLine}`,
+            "---"
+          ].join("\n");
+        }
+
+        function buildSkillMarkdown() {
+          const fm = buildFrontmatter();
+          const steps = (state.steps || [])
+            .filter((x) => x.on && x.text.trim())
+            .map((x, i) => `${i + 1}. ${x.text.trim()}`);
+          const limits = (state.limits || [])
+            .filter((x) => x.on && x.text.trim())
+            .map((x) => `- ${x.text.trim()}`);
+          const check =
+            (state.checkRule || "").trim() ||
+            "[1 конкретный критерий готовности перед ответом].";
+
+          const parts = [fm, "", "## Шаги"];
+          if (steps.length) {
+            parts.push(steps.join("\n"));
+          } else {
+            parts.push("1. [Шаг 1]\n2. [Шаг 2]\n3. [Шаг 3]");
+          }
+
+          if (limits.length) {
+            parts.push("", "## Ограничения", limits.join("\n"));
+          }
+
+          parts.push("", "## Проверка перед ответом", `- ${check}`);
+          return parts.join("\n");
+        }
+
+        function calcSize(text) {
+          const words = (text.trim().match(/\S+/g) || []).length;
+          const lines = text.split("\n").length;
+          const tokens = Math.round(words * 1.45);
+          return { words, lines, tokens };
+        }
+
+        function autoResize(el) {
+          if (!el) return;
+          el.style.height = "auto";
+          el.style.height = Math.max(62, el.scrollHeight) + "px";
+        }
+
+        function flashToast(el, text) {
+          if (!el) return;
+          if (text) el.textContent = text;
+          el.classList.add("is-visible");
+          clearTimeout(el._t);
+          el._t = setTimeout(() => el.classList.remove("is-visible"), 1800);
+        }
+
+        async function copyText(text, toastEl) {
+          try {
+            await navigator.clipboard.writeText(text);
+            flashToast(toastEl, "Скопировано ✓");
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            flashToast(toastEl, "Скопировано ✓");
+          }
+        }
+
+        function renderItemList(containerId, countId, listKey, isDanger) {
+          const list = state[listKey] || [];
+          const container = document.getElementById(containerId);
+          const countEl = document.getElementById(countId);
+          const activeCount = list.filter((i) => i.on).length;
+          if (countEl) countEl.textContent = `${activeCount} активных`;
+
+          container.innerHTML = list
+            .map(
+              (item, idx) => `
+              <div class="item-row ${item.on ? "" : "is-off"}">
+                <div class="item-row-main" data-toggle="${listKey}" data-idx="${idx}">
+                  <span class="item-mark ${isDanger ? "is-danger" : ""}">${
+                    isDanger ? "✕" : listKey === "steps" ? `${idx + 1}.` : "—"
+                  }</span>
+                  <span>${escHtml(item.text)}</span>
+                </div>
+                <button
+                  type="button"
+                  class="item-del"
+                  aria-label="Удалить"
+                  data-del="${listKey}"
+                  data-idx="${idx}"
+                >×</button>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        function renderPlaceCard() {
+          const slug = cleanSlug(state.skillName);
+          const map = {
+            claude: [
+              `Создай папку <code>.claude/skills/${escHtml(slug)}/</code> в корне проекта (или <code>~/.claude/skills/${escHtml(slug)}/</code> глобально).`,
+              `Положи туда скачанный файл <code>SKILL.md</code>.`,
+              `Перезапусти сессию Claude Code и проверь на одном реальном запросе, что срабатывает именно этот скилл.`
+            ],
+            cursor: [
+              `Создай папку <code>.cursor/skills/${escHtml(slug)}/</code> в корне проекта.`,
+              `Сохрани внутрь файл <code>SKILL.md</code>.`,
+              `Открой новый чат в Cursor Agent и проверь, что описание не конфликтует с соседними скиллами.`
+            ],
+            codex: [
+              `Создай папку <code>.agents/skills/${escHtml(slug)}/</code> в проекте (или <code>~/.agents/skills/${escHtml(slug)}/</code>).`,
+              `Положи туда файл <code>SKILL.md</code>.`,
+              `Запусти новую сессию Codex — в системный контекст пойдёт только короткая шапка <code>name + description</code>.`
+            ],
+            antigravity: [
+              `Создай папку <code>.agent/skills/${escHtml(slug)}/</code> в корне воркспейса.`,
+              `Сохрани туда готовый файл <code>SKILL.md</code>.`,
+              `Открой новую задачу и убедись, что негативный триггер отсекает неподходящие запросы.`
+            ]
+          };
+          const steps = map[state.place] || map.claude;
+          document.getElementById("place-card").innerHTML =
+            `<ol>${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+          document.querySelectorAll(".place-tab").forEach((btn) => {
+            btn.classList.toggle("is-active", btn.dataset.place === state.place);
+          });
+        }
+
+        function renderCalculator() {
+          const n = Number(state.calcSkills) || 1;
+          const turns = Number(state.calcTurns) || 5;
+          const TOKENS_PER_DESC = 45;
+          const perTurn = n * TOKENS_PER_DESC;
+          const perDialog = perTurn * turns;
+
+          document.getElementById("calc-skills").value = n;
+          document.getElementById("calc-turns").value = turns;
+          document.getElementById("calc-skills-val").textContent = `${n} шт.`;
+          document.getElementById("calc-turns-val").textContent =
+            `${turns} шагов`;
+
+          document.getElementById("metric-per-turn").textContent =
+            `~${perTurn.toLocaleString("ru-RU")} ток.`;
+          document.getElementById("metric-per-dialog").textContent =
+            `~${perDialog.toLocaleString("ru-RU")} ток.`;
+
+          const tileRisk = document.getElementById("tile-risk");
+          const riskEl = document.getElementById("metric-risk");
+          const noteEl = document.getElementById("calc-note");
+
+          tileRisk.classList.remove("is-good", "is-bad");
+          if (n <= 3) {
+            tileRisk.classList.add("is-good");
+            riskEl.textContent = "Низкий ✓";
+            noteEl.textContent =
+              "Оптимальная зона: по SkillsBench пик пользы именно на 2–3 узких ручных скиллах (+16,6 п.п.). Контекст остаётся чистым.";
+          } else if (n <= 10) {
+            riskEl.textContent = "Средний";
+            noteEl.textContent =
+              "Выше 3–4 скиллов польза начинает снижаться. Проверь, нет ли пересечений в description, и пропиши каждому «НЕ используй для...».";
+          } else {
+            tileRisk.classList.add("is-bad");
+            riskEl.textContent = "Высокий ✕";
+            noteEl.textContent =
+              "Оценка ~45 токенов на описание × каждый шаг — это только шапки, без учёта ложной подгрузки целых файлов при путанице (Databricks: до −21% точности). Оставь 2–3 скилла под текущую задачу.";
+          }
+        }
+
+        function renderCleanup() {
+          const done = state.cleanup.filter(Boolean).length;
+          document.getElementById("cleanup-counter").textContent =
+            `${done} из ${CLEANUP_ITEMS.length}`;
+          document.getElementById("cleanup-list").innerHTML = CLEANUP_ITEMS.map(
+            (text, idx) => {
+              const checked = !!state.cleanup[idx];
+              return `
+                <label class="check-row ${checked ? "is-checked" : ""}">
+                  <input type="checkbox" data-cleanup="${idx}" ${checked ? "checked" : ""} />
+                  <span class="check-label">${escHtml(text)}</span>
+                </label>
+              `;
+            }
+          ).join("");
+        }
+
+        function renderSizeAndPreview() {
+          const md = buildSkillMarkdown();
+          const { words, lines, tokens } = calcSize(md);
+          document.getElementById("size-words").textContent = `Слов: ${words}`;
+          document.getElementById("size-lines").textContent = `~${lines} строк`;
+          document.getElementById("size-tokens").textContent =
+            `~${tokens} токенов`;
+
+          const meter = document.getElementById("size-meter");
+          const badge = document.getElementById("size-badge");
+          meter.classList.remove("is-warn", "is-over");
+          if (words <= 220) {
+            badge.textContent = "Компактно · ≤ 1 экрана ✓";
+          } else if (words <= 320) {
+            meter.classList.add("is-warn");
+            badge.textContent = "На границе · убери лишнее";
+          } else {
+            meter.classList.add("is-over");
+            badge.textContent = "Раздут · урежь до 1 экрана ✕";
+          }
+
+          document.getElementById("frontmatter-preview").textContent =
+            buildFrontmatter();
+        }
+
+        function renderOutputSheet() {
+          const md = buildSkillMarkdown();
+          const slug = cleanSlug(state.skillName);
+          const { words, lines, tokens } = calcSize(md);
+          const doneCleanup = state.cleanup.filter(Boolean).length;
+
+          const pathMap = {
+            claude: `.claude/skills/${slug}/SKILL.md`,
+            cursor: `.cursor/skills/${slug}/SKILL.md`,
+            codex: `.agents/skills/${slug}/SKILL.md`,
+            antigravity: `.agent/skills/${slug}/SKILL.md`
+          };
+          const installPath = pathMap[state.place] || pathMap.claude;
+
+          document.getElementById("doc-sheet").innerHTML = `
+            <header class="doc-header">
+              <div class="doc-eyebrow">Готовый файл · @artemh_ai</div>
+              <h2 class="doc-title">${escHtml(slug)} / SKILL.md</h2>
+              <div class="doc-meta tabular">
+                <span>Путь: <code>${escHtml(installPath)}</code></span>
+                <span>Слов: ${words} (~${lines} строк · ~${tokens} ток.)</span>
+                <span>Чистка: ${doneCleanup}/${CLEANUP_ITEMS.length}</span>
+              </div>
+            </header>
+
+            <section class="doc-section">
+              <h3>Готовый SKILL.md (копируй целиком)</h3>
+              <pre class="doc-code">${escHtml(md)}</pre>
+            </section>
+
+            <section class="doc-section">
+              <h3>Быстрая чистка проекта за 5 минут</h3>
+              <ul>
+                ${CLEANUP_ITEMS.map(
+                  (item, idx) =>
+                    `<li>${state.cleanup[idx] ? "[✓]" : "[ ]"} ${escHtml(item)}</li>`
+                ).join("")}
+              </ul>
+            </section>
+
+            <section class="doc-section">
+              <h3>Промпт-аудитор для агента</h3>
+              <pre class="doc-code">${escHtml(AUDIT_PROMPT_TEXT)}</pre>
+            </section>
+
+            <section class="doc-section">
+              <h3>Исследования из ролика (2026)</h3>
+              <ul>
+                <li><strong>Databricks Research — Skill Shadowing (−21% точности на 202 скиллах):</strong> https://arxiv.org/abs/2605.24050</li>
+                <li><strong>Microsoft Research — FreeHand (точнее, быстрее на 17–62%, −45–49% стоимости):</strong> https://arxiv.org/abs/2612.02442 · https://microsoft.github.io/FreeHand/</li>
+                <li><strong>SkillsBench (пик на 2–3 узких ручных скиллах +16,6 п.п., автоскиллы −1,3 п.п.):</strong> https://arxiv.org/abs/2602.12670</li>
+              </ul>
+            </section>
+          `;
+        }
+
+        function renderAll() {
+          document.getElementById("skill-name").value = state.skillName || "";
+          document.getElementById("use-when").value = state.useWhen || "";
+          document.getElementById("check-rule").value = state.checkRule || "";
+          autoResize(document.getElementById("use-when"));
+          autoResize(document.getElementById("check-rule"));
+
+          document.getElementById("audit-prompt").textContent =
+            AUDIT_PROMPT_TEXT;
+
+          renderItemList("dont-use-list", "dont-use-count", "dontUse", true);
+          renderItemList("steps-list", "steps-count", "steps", false);
+          renderItemList("limits-list", "limits-count", "limits", true);
+          renderPlaceCard();
+          renderCalculator();
+          renderCleanup();
+          renderSizeAndPreview();
+          renderOutputSheet();
+
+          // Preset active state
+          document.querySelectorAll(".tpl-link[data-preset]").forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.dataset.preset === state.preset
+            );
+          });
+
+          // Mode switch
+          const isOutput = state.mode === "output";
+          document
+            .getElementById("constructor-view")
+            .classList.toggle("is-hidden", isOutput);
+          document
+            .getElementById("output-view")
+            .classList.toggle("is-active", isOutput);
+          document
+            .getElementById("mode-constructor")
+            .classList.toggle("is-active", !isOutput);
+          document
+            .getElementById("mode-output")
+            .classList.toggle("is-active", isOutput);
+          document
+            .getElementById("mode-constructor")
+            .setAttribute("aria-selected", String(!isOutput));
+          document
+            .getElementById("mode-output")
+            .setAttribute("aria-selected", String(isOutput));
+
+          // Steps
+          const stepNum = Math.min(4, Math.max(1, Number(state.step) || 1));
+          document.querySelectorAll(".step-panel").forEach((p) => {
+            p.classList.toggle("is-active", Number(p.dataset.panel) === stepNum);
+          });
+          document.querySelectorAll(".step-tab").forEach((tab) => {
+            const n = Number(tab.dataset.step);
+            tab.classList.toggle("is-active", n === stepNum);
+            tab.classList.toggle("is-done", n < stepNum);
+          });
+
+          const progress = isOutput ? 100 : (stepNum / 4) * 100;
+          document.getElementById("progress-fill").style.width = `${progress}%`;
+        }
+
+        function setStep(n) {
+          state.step = n;
+          state.mode = "constructor";
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function setMode(mode) {
+          state.mode = mode;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function addListItem(inputId, listKey) {
+          const inp = document.getElementById(inputId);
+          const val = (inp.value || "").trim();
+          if (!val) return;
+          state[listKey] = state[listKey] || [];
+          state[listKey].push({ text: val, on: true });
+          inp.value = "";
+          saveState();
+          renderAll();
+        }
+
+        // Bind events
+        document
+          .getElementById("mode-constructor")
+          .addEventListener("click", () => setMode("constructor"));
+        document
+          .getElementById("mode-output")
+          .addEventListener("click", () => setMode("output"));
+        document
+          .getElementById("open-output-btn")
+          .addEventListener("click", () => setMode("output"));
+        document
+          .getElementById("btn-back-edit")
+          .addEventListener("click", () => setMode("constructor"));
+
+        document.querySelectorAll(".step-tab").forEach((btn) => {
+          btn.addEventListener("click", () => setStep(Number(btn.dataset.step)));
+        });
+
+        document.querySelectorAll("[data-goto]").forEach((btn) => {
+          btn.addEventListener("click", () => setStep(Number(btn.dataset.goto)));
+        });
+
+        document.querySelectorAll(".tpl-link[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            const keep = {
+              step: state.step,
+              mode: state.mode,
+              place: state.place,
+              calcSkills: state.calcSkills,
+              calcTurns: state.calcTurns,
+              cleanup: state.cleanup
+            };
+            state = { ...clone(p), ...keep };
+            saveState();
+            renderAll();
+          });
+        });
+
+        document
+          .getElementById("skill-name")
+          .addEventListener("input", (e) => {
+            state.skillName = e.target.value;
+            saveState();
+            renderSizeAndPreview();
+            renderPlaceCard();
+            renderOutputSheet();
+          });
+
+        document.getElementById("use-when").addEventListener("input", (e) => {
+          state.useWhen = e.target.value;
+          autoResize(e.target);
+          saveState();
+          renderSizeAndPreview();
+          renderOutputSheet();
+        });
+
+        document
+          .getElementById("check-rule")
+          .addEventListener("input", (e) => {
+            state.checkRule = e.target.value;
+            autoResize(e.target);
+            saveState();
+            renderSizeAndPreview();
+            renderOutputSheet();
+          });
+
+        // Add buttons + Enter key
+        [
+          ["dont-use-input", "dont-use-add", "dontUse"],
+          ["step-input", "step-add", "steps"],
+          ["limit-input", "limit-add", "limits"]
+        ].forEach(([inpId, btnId, key]) => {
+          document
+            .getElementById(btnId)
+            .addEventListener("click", () => addListItem(inpId, key));
+          document
+            .getElementById(inpId)
+            .addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addListItem(inpId, key);
+              }
+            });
+        });
+
+        // Delegated list toggle & delete
+        document.addEventListener("click", (e) => {
+          const toggleEl = e.target.closest("[data-toggle]");
+          if (toggleEl) {
+            const key = toggleEl.dataset.toggle;
+            const idx = Number(toggleEl.dataset.idx);
+            if (state[key] && state[key][idx]) {
+              state[key][idx].on = !state[key][idx].on;
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+          const delEl = e.target.closest("[data-del]");
+          if (delEl) {
+            const key = delEl.dataset.del;
+            const idx = Number(delEl.dataset.idx);
+            if (state[key]) {
+              state[key].splice(idx, 1);
+              saveState();
+              renderAll();
+            }
+          }
+        });
+
+        // Place tabs
+        document.querySelectorAll(".place-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.place = btn.dataset.place;
+            saveState();
+            renderPlaceCard();
+            renderOutputSheet();
+          });
+        });
+
+        // Sliders
+        document
+          .getElementById("calc-skills")
+          .addEventListener("input", (e) => {
+            state.calcSkills = Number(e.target.value);
+            saveState();
+            renderCalculator();
+          });
+        document
+          .getElementById("calc-turns")
+          .addEventListener("input", (e) => {
+            state.calcTurns = Number(e.target.value);
+            saveState();
+            renderCalculator();
+          });
+
+        // Cleanup checkboxes
+        document
+          .getElementById("cleanup-list")
+          .addEventListener("change", (e) => {
+            if (e.target.matches("[data-cleanup]")) {
+              const idx = Number(e.target.dataset.cleanup);
+              state.cleanup[idx] = e.target.checked;
+              saveState();
+              renderCleanup();
+              renderOutputSheet();
+            }
+          });
+
+        // Copy / Download / Print / Reset
+        document
+          .getElementById("copy-audit-btn")
+          .addEventListener("click", () =>
+            copyText(
+              AUDIT_PROMPT_TEXT,
+              document.getElementById("audit-toast")
+            )
+          );
+
+        document
+          .getElementById("btn-copy-file")
+          .addEventListener("click", () =>
+            copyText(
+              buildSkillMarkdown(),
+              document.getElementById("copy-toast")
+            )
+          );
+
+        document
+          .getElementById("btn-download-md")
+          .addEventListener("click", () => {
+            const md = buildSkillMarkdown();
+            const blob = new Blob([md], {
+              type: "text/markdown;charset=utf-8"
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "SKILL.md";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            flashToast(document.getElementById("copy-toast"), "Скачан SKILL.md ✓");
+          });
+
+        document
+          .getElementById("btn-print")
+          .addEventListener("click", () => window.print());
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          state = defaultState();
+          saveState();
+          renderAll();
+          flashToast(document.getElementById("copy-toast"), "Сброшено ✓");
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
